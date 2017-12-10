@@ -10,8 +10,8 @@ RecyclerViewDivider.with(context)
 ### Defaults
 
 All dividers in the app have these default values:
-* Color → #CFCFCF
-* Size → 1dp
+* color → #CFCFCF
+* size → 1dp
 
 ### Properties
 The divider can be customized with several properties:
