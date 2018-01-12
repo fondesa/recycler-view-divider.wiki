@@ -1,6 +1,3 @@
-Integration
-------
-
 You can download a jar from GitHub's [releases page][2] or grab it from ```jcenter()``` or ```mavenCentral()```.
 
 ### Gradle ###
