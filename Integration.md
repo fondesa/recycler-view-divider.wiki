@@ -4,7 +4,7 @@ You can download a jar from GitHub's [releases page][2] or grab it from ```jcent
 
 ```gradle
 dependencies {
-    compile 'com.github.fondesa:recycler-view-divider:3.0.1'
+    compile 'com.github.fondesa:recycler-view-divider:3.1.0'
 }
 ```
 
@@ -14,7 +14,7 @@ dependencies {
 <dependency>
   <groupId>com.github.fondesa</groupId>
   <artifactId>recycler-view-divider</artifactId>
-  <version>3.0.1</version>
+  <version>3.1.0</version>
   <type>pom</type>
 </dependency>
 ```
