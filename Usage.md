@@ -1,10 +1,10 @@
 A basic version of the divider can be attached to a `RecyclerView` through this line:
 
-```java
+```kotlin
 RecyclerViewDivider.with(context)
-               /* Add optional specific properties here. */
-               .build()
-               .addTo(recyclerView);
+    /* Add optional specific properties here. */
+    .build()
+    .addTo(recyclerView);
 ```
 
 ### Defaults
@@ -42,15 +42,11 @@ There are two levels of customization:
 #### Centralized
 In order to specify the same properties for each divider, your `Application` class must implement the interface `RecyclerViewDivider.BuilderProvider`. The method `provideDividerBuilder()` must return a new instance of `RecyclerViewDivider.Builder` that contains the initial configuration of a builder created through `RecyclerViewDivider.with()`:
 
-```java
-public class App extends Application implements RecyclerViewDivider.BuilderProvider {
-    @NotNull
-    @Override
-    public RecyclerViewDivider.Builder provideDividerBuilder(@NotNull Context context) {
-        return new RecyclerViewDivider.Builder(context)
-                .color(Color.RED)
-                .size(context.getResources().getDimensionPixelSize(R.dimen.divider_size));
-    }
+```kotlin
+class App : Application(), RecyclerViewDivider.BuilderProvider {
+    override fun provideDividerBuilder(context: Context) = RecyclerViewDivider.Builder(context)
+        .color(Color.RED)
+        .size(context.resources.getDimensionPixelSize(R.dimen.divider_size))
 }
 ```
 
