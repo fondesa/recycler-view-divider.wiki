@@ -1,4 +1,4 @@
-A basic version of the divider can be attached to a `RecyclerView` through this line:
+A basic version of the divider can be attached to a `RecyclerView` through the following lines:
 
 ```kotlin
 RecyclerViewDivider.with(context)
