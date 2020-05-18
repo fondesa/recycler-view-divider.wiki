@@ -1,10 +1,18 @@
-The default divider is configured using the values of the theme attributes and it can be attached to a ```RecyclerView``` in this way:
+The default divider is configured using the values of the theme attributes and it can be attached to a ```RecyclerView``` in **Kotlin** with:
 
 ```kotlin
 // Using LinearLayoutManager or GridLayoutManager.
 recyclerView.addDivider()
 // Using StaggeredGridLayoutManager.
 recyclerView.addStaggeredDivider()
+```
+And in **Java** with:
+
+```java
+// Using LinearLayoutManager or GridLayoutManager.
+DividerDecoration.attachTo(recyclerView)
+// Using StaggeredGridLayoutManager.
+StaggeredDividerDecoration.attachTo(recyclerView)
 ```
 
 ### Theme attributes
