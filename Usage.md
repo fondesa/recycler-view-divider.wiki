@@ -1,56 +1,47 @@
-A basic version of the divider can be attached to a `RecyclerView` through the following lines:
+The default divider is configured using the values of the theme attributes and it can be attached to a ```RecyclerView``` in this way:
 
 ```kotlin
-RecyclerViewDivider.with(context)
-    /* Add optional specific properties here. */
-    .build()
-    .addTo(recyclerView);
+// Using LinearLayoutManager or GridLayoutManager.
+recyclerView.addDivider()
+// Using StaggeredGridLayoutManager.
+recyclerView.addStaggeredDivider()
 ```
 
-### Defaults
+### Theme attributes
 
-All dividers in the app have these default values:
-* color → #CFCFCF
-* size → 1dp
+By default, all the dividers can be customized with these theme attributes:
+- `android:listDivider` or `recyclerViewDividerDrawable` → the divider's `Drawable` or color
+- `recyclerViewDividerSize` → the divider's size (otherwise it would be inherited by the `Drawable`)
+- `recyclerViewDividerInsetStart` → the start inset of the divider's `Drawable` (otherwise 0)
+- `recyclerViewDividerInsetEnd` → the end inset of the divider's `Drawable` (otherwise 0)
+- `recyclerViewDividerTint` → the tint of the divider's `Drawable` (otherwise the `Drawable` won't be tinted)
+- `recyclerViewDividerAsSpace` → true if the divider will behave as a simple space, without drawing anything (by default it's false)
 
-### Properties
-The divider can be customized with several properties:
-1. **General**
-    * asSpace() → optimized method to use the divider as a simple space
-    * hideLastDivider() → hide the divider after the last group of items
+### Programmatic configuration
 
-2. **Common for every item**
-    * color(int) → change color
-    * drawable(Drawable) → change drawable
-    * tint(int) → change drawables' tint
-    * size(int) → change height for an horizontal divider, width for a vertical one
-    * inset(int, int) → change left/right inset for an horizontal divider, top/bottom for a vertical one
+Each divider can be customized programmatically using the classes `DividerBuilder` and `StaggeredDividerBuilder`.
+The properties of a divider specified programmatically win over the theme attributes.
 
-3. **Specific for each item**
-    * drawableManager(DrawableManager) → set color/drawable
-    * insetManager(InsetManager) → set inset
-    * sizeManager(SizeManager) → set size
-    * tintManager(TintManager) → set tint
-    * visibilityManager(VisibilityManager) → set visibility
-
-### Customization level
-
-There are two levels of customization:
-* centralized customization → used to have a **common** configuration for each divider
-* specialized customization → used to have a **specific** configuration related to a divider instance.
-
-#### Centralized
-In order to specify the same properties for each divider, your `Application` class must implement the interface `RecyclerViewDivider.BuilderProvider`. The method `provideDividerBuilder()` must return a new instance of `RecyclerViewDivider.Builder` that contains the initial configuration of a builder created through `RecyclerViewDivider.with()`:
+Using `LinearLayoutManager` and `GridLayoutManager`, the correct builder class is `DividerBuilder` which can be instantiated in **Kotlin** with:
 
 ```kotlin
-class App : Application(), RecyclerViewDivider.BuilderProvider {
-    override fun provideDividerBuilder(context: Context) = RecyclerViewDivider.Builder(context)
-        .color(Color.RED)
-        .size(context.resources.getDimensionPixelSize(R.dimen.divider_size))
-}
+context.dividerBuilder()
 ```
 
-#### Specific
-The specific configuration of a divider must be done with `RecyclerViewDivider.with()`.
-This method will return the basic divider with the additional centralized defaults.
-This means that every method called on the instance returned by `RecyclerViewDivider.with()` will override the default values if set.
+And in **Java** with:
+
+```java
+DividerDecoration.builder(context)
+```
+
+Using `StaggeredGridLayoutManager`, the correct builder class is `StaggeredDividerBuilder` which can be instantiated in **Kotlin** with:
+
+```kotlin
+context.staggeredDividerBuilder()
+```
+
+And in **Java** with:
+
+```java
+StaggeredDividerDecoration.builder(context)
+```
