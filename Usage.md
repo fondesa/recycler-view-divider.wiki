@@ -33,23 +33,23 @@ The properties of a divider specified programmatically win over the theme attrib
 Using `LinearLayoutManager` and `GridLayoutManager`, the correct builder class is `DividerBuilder` which can be instantiated in **Kotlin** with:
 
 ```kotlin
-context.dividerBuilder()
+context.dividerBuilder().addTo(recyclerView)
 ```
 
 And in **Java** with:
 
 ```java
-DividerDecoration.builder(context)
+DividerDecoration.builder(context).addTo(recyclerView)
 ```
 
 Using `StaggeredGridLayoutManager`, the correct builder class is `StaggeredDividerBuilder` which can be instantiated in **Kotlin** with:
 
 ```kotlin
-context.staggeredDividerBuilder()
+context.staggeredDividerBuilder().addTo(recyclerView)
 ```
 
 And in **Java** with:
 
 ```java
-StaggeredDividerDecoration.builder(context)
+StaggeredDividerDecoration.builder(context).addTo(recyclerView)
 ```
